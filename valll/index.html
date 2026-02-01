@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Will You Marry Me ❤️</title>
+
+  <style>
+    body {
+        background-image: url("./val.webp");
+      height: 100vh;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      font-family: Arial, sans-serif;
+      background-repeat: no-repeat;
+      background-size: cover;
+      background-position: center;
+    }
+
+    /* Center heading */
+    h1 {
+      color: white;
+      font-size: 48px;
+      text-align: center;
+      margin-bottom: 30px;
+    }
+
+    /* 600x600 container */
+    .buttons-container {
+      width: 550px;
+      height: 500px;
+      background: rgba(255,255,255,0.15);
+      border-radius: 15px;
+      position: relative;
+      display: flex;
+      justify-content: center;
+     
+      align-items: center;
+    }
+
+    .btn {
+      position: absolute;
+      padding: 14px 32px;
+      font-size: 20px;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: 0.25s;
+    }
+
+    #yes {
+      background: #28a745;
+      color: white;
+      left: 150px;
+      top: 270px;
+    }
+
+    #no {
+      background: #dc3545;
+      color: white;
+      left: 330px;
+      top: 270px;
+    }
+
+    .grow {
+      transform: scale(1.7);
+    }
+
+    .message {
+      margin-top: 25px;
+      color: white;
+      font-size: 28px;
+      display: none;
+    }
+    h2
+    {
+      color: white;
+      font-size: 36px;
+      text-align: center;
+      margin-bottom: 30px;
+    }
+  </style>
+</head>
+
+<body>
+
+  <h1>Hello Sweetest ❤️</h1>
+  <h2>How about Dinner on wednesday</h2>
+
+  <div class="buttons-container" id="container">
+ 
+   <a href="Loveyes.html"> <button id="yes" class="btn">Yes</button></a>
+    <button id="no" class="btn">No</button>
+  </div>
+
+  <div class="message" id="msg">Yayyy!! 💍❤️</div>
+
+  <script>
+    const yesBtn = document.getElementById("yes");
+    const noBtn = document.getElementById("no");
+    const container = document.getElementById("container");
+    const msg = document.getElementById("msg");
+
+    // YES grows
+    yesBtn.addEventListener("click", () => {
+      yesBtn.classList.add("grow");
+      msg.style.display = "block";
+    });
+
+    // NO moves only inside container
+    noBtn.addEventListener("mouseenter", () => {
+
+      const btnW = noBtn.offsetWidth;
+      const btnH = noBtn.offsetHeight;
+
+      const maxX = container.clientWidth - btnW;
+      const maxY = container.clientHeight - btnH;
+
+      const x = Math.random() * maxX;
+      const y = Math.random() * maxY;
+
+      noBtn.style.left = x + "px";
+      noBtn.style.top = y + "px";
+    });
+        noBtn.addEventListener("click", () => {
+
+      const btnW = noBtn.offsetWidth;
+      const btnH = noBtn.offsetHeight;
+
+      const maxX = container.clientWidth - btnW;
+      const maxY = container.clientHeight - btnH;
+
+      const x = Math.random() * maxX;
+      const y = Math.random() * maxY;
+
+      noBtn.style.left = x + "px";
+      noBtn.style.top = y + "px";
+    });
+
+  </script>
+
+</body>
+</html>
